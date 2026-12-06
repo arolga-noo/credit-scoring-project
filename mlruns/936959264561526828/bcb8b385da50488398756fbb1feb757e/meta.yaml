@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Прочее/Магистратура/Автоматизация процессов ML/credit_scoring_project/mlruns/936959264561526828/bcb8b385da50488398756fbb1feb757e/artifacts
+end_time: 1796551633658
+entry_point_name: ''
+experiment_id: '936959264561526828'
+lifecycle_stage: active
+run_id: bcb8b385da50488398756fbb1feb757e
+run_name: GradientBoosting_RandomSearch
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796551586223
+status: 3
+tags: []
+user_id: Admin
