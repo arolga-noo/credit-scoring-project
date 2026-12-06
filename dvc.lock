@@ -10,42 +10,42 @@ stages:
       size: 2862995
     - path: src/data/make_dataset.py
       hash: md5
-      md5: d4f63f4318a211a0edfd228fea873b51
-      size: 1460
+      md5: a15a81a427a57964b75590bc22f2fc66
+      size: 1276
     outs:
     - path: data/processed/test.csv
       hash: md5
-      md5: ab1c07ec572a611124f1f65f2b9c61ef
-      size: 895754
+      md5: 10485430e1b297ed9e728d31ff371d8d
+      size: 895757
     - path: data/processed/train.csv
       hash: md5
-      md5: ffa40e20fba5f47ce8b7ca521889ce17
-      size: 3585306
+      md5: 07492bdcc435d0411d3c8fa26a1a74d8
+      size: 3585327
   train:
     cmd: venv\Scripts\python.exe src/models/train.py
     deps:
     - path: data/processed/test.csv
       hash: md5
-      md5: ab1c07ec572a611124f1f65f2b9c61ef
-      size: 895754
+      md5: 10485430e1b297ed9e728d31ff371d8d
+      size: 895757
     - path: data/processed/train.csv
       hash: md5
-      md5: ffa40e20fba5f47ce8b7ca521889ce17
-      size: 3585306
+      md5: 07492bdcc435d0411d3c8fa26a1a74d8
+      size: 3585327
     - path: src/models/pipeline.py
       hash: md5
-      md5: c564e3b89cb87c56dca2d69086596188
-      size: 1004
+      md5: d345a46d37875c409ba8178b5486099e
+      size: 987
     - path: src/models/train.py
       hash: md5
-      md5: 10d40eae12800abb574fcc0367d76913
-      size: 5031
+      md5: 61fedc1c234313a636744f103b080322
+      size: 4853
     outs:
     - path: metrics.json
       hash: md5
-      md5: 56e3975fe87d9f904ba6dcf6f0a7e0ee
+      md5: cf011671662f0c49f64955cf5a902225
       size: 44
     - path: models/model.pkl
       hash: md5
-      md5: a606b45ec6a531b1455de3bd110913d2
-      size: 562573
+      md5: 9fd3cdc5fdb956769e5be5a97f9e7e6f
+      size: 15145627
