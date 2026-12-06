@@ -1,0 +1,14 @@
+artifact_uri: file:C:/Прочее/Магистратура/Автоматизация процессов ML/credit_scoring_project/mlruns/936959264561526828/af7dda702b024969b60c002a4fa5089b/artifacts
+end_time: 1796528223948
+entry_point_name: ''
+experiment_id: '936959264561526828'
+lifecycle_stage: active
+run_id: af7dda702b024969b60c002a4fa5089b
+run_name: GB_RandomSearch
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1796528219221
+status: 4
+tags: []
+user_id: Admin

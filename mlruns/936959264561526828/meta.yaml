@@ -1,0 +1,9 @@
+artifact_location: file:C:/Прочее/Магистратура/Автоматизация процессов ML/credit_scoring_project/mlruns/936959264561526828
+creation_time: 1796528218986
+effective_trace_archival_retention: null
+experiment_id: '936959264561526828'
+last_update_time: 1796528218986
+lifecycle_stage: active
+name: Credit_Default_Prediction
+trace_location: null
+workspace: default

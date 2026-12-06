@@ -1,6 +1,6 @@
 stages:
   prepare:
-    cmd: python src/data/make_dataset.py data/raw/UCI_Credit_Card.csv data/processed/
+    cmd: venv\Scripts\python.exe src/data/make_dataset.py data/raw/UCI_Credit_Card.csv data/processed/
     deps:
       - src/data/make_dataset.py
       - data/raw/UCI_Credit_Card.csv
@@ -9,7 +9,7 @@ stages:
       - data/processed/test.csv
 
   train:
-    cmd: python src/models/train.py
+    cmd: venv\Scripts\python.exe src/models/train.py
     deps:
       - src/models/train.py
       - src/models/pipeline.py

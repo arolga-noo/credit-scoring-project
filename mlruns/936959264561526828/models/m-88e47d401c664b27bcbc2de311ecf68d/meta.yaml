@@ -1,0 +1,10 @@
+artifact_location: file:C:/Прочее/Магистратура/Автоматизация процессов ML/credit_scoring_project/mlruns/936959264561526828/models/m-88e47d401c664b27bcbc2de311ecf68d/artifacts
+creation_timestamp: 1796528600537
+experiment_id: '936959264561526828'
+last_updated_timestamp: 1796528601369
+model_id: m-88e47d401c664b27bcbc2de311ecf68d
+model_type: null
+name: model
+source_run_id: 4b59c3d7573b4b40ac7aa052a9def2fd
+status: 3
+status_message: null

@@ -1,0 +1,51 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: venv\Scripts\python.exe src/data/make_dataset.py 
+      data/raw/UCI_Credit_Card.csv data/processed/
+    deps:
+    - path: data/raw/UCI_Credit_Card.csv
+      hash: md5
+      md5: 940b416bb13a9b24bb5c9e1589284005
+      size: 2862995
+    - path: src/data/make_dataset.py
+      hash: md5
+      md5: d4f63f4318a211a0edfd228fea873b51
+      size: 1460
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: ab1c07ec572a611124f1f65f2b9c61ef
+      size: 895754
+    - path: data/processed/train.csv
+      hash: md5
+      md5: ffa40e20fba5f47ce8b7ca521889ce17
+      size: 3585306
+  train:
+    cmd: venv\Scripts\python.exe src/models/train.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: ab1c07ec572a611124f1f65f2b9c61ef
+      size: 895754
+    - path: data/processed/train.csv
+      hash: md5
+      md5: ffa40e20fba5f47ce8b7ca521889ce17
+      size: 3585306
+    - path: src/models/pipeline.py
+      hash: md5
+      md5: c564e3b89cb87c56dca2d69086596188
+      size: 1004
+    - path: src/models/train.py
+      hash: md5
+      md5: 43bedf92c7aff3f27e2b908bd618c729
+      size: 2942
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: 94cc0facfd6b93a6a79ba2802f8bc297
+      size: 150
+    - path: models/model.pkl
+      hash: md5
+      md5: 7905a2661b9bc215102ccd23b28e20f6
+      size: 639661

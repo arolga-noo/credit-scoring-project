@@ -1,4 +1,6 @@
+import sys
 import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 import json
 import joblib
 import pandas as pd
@@ -22,6 +24,7 @@ def train_model():
     numeric_features = ['LIMIT_BAL', 'AGE', 'BILL_AMT1', 'BILL_AMT2', 'PAY_AMT1', 'PAY_AMT2', 'AVG_PAY_AMT', 'PAY_TO_BILL_RATIO']
     categorical_features = ['SEX', 'EDUCATION', 'MARRIAGE', 'PAY_0', 'PAY_2', 'PAY_3', 'AGE_BIN']
 
+    os.environ["MLFLOW_ALLOW_FILE_STORE"] = "true"
     mlflow.set_tracking_uri("file:./mlruns")
     mlflow.set_experiment("Credit_Default_Prediction")
 
@@ -51,7 +54,11 @@ def train_model():
 
         mlflow.log_params(search.best_params_)
         mlflow.log_metrics(metrics)
-        mlflow.sklearn.log_model(best_model, "model")
+        mlflow.sklearn.log_model(
+            best_model, 
+            "model", 
+            skops_trusted_types=["sklearn.tree._tree.Tree", "numpy.dtype"]
+        )
 
         fig, ax = plt.subplots()
         RocCurveDisplay.from_estimator(best_model, X_test, y_test, ax=ax)
