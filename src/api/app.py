@@ -1,8 +1,11 @@
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 from fastapi import FastAPI
 from pydantic import BaseModel
-import pandas as pd
-import joblib
 import os
+
+from src.models.predict import load_model, predict as make_prediction
 
 app = FastAPI(title="Credit Default Prediction API")
 
@@ -10,7 +13,7 @@ MODEL_PATH = "models/model.pkl"
 if not os.path.exists(MODEL_PATH):
     raise FileNotFoundError(f"Модель не найдена по пути {MODEL_PATH}. Сначала запусти обучение.")
 
-model = joblib.load(MODEL_PATH)
+model = load_model(MODEL_PATH)
 
 class ClientData(BaseModel):
     LIMIT_BAL: float
@@ -30,14 +33,9 @@ class ClientData(BaseModel):
     PAY_TO_BILL_RATIO: float
 
 @app.post("/predict")
-def predict(data: ClientData):
-    input_data = pd.DataFrame([data.model_dump()])
-    prediction = model.predict(input_data)
-    probability = model.predict_proba(input_data)[0][1]
-    return {
-        "default_prediction": int(prediction[0]),
-        "default_probability": float(probability)
-    }
+def predict_endpoint(data: ClientData):
+    result = make_prediction(model, data.model_dump())
+    return result
 
 @app.get("/")
 def read_root():

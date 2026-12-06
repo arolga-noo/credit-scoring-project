@@ -1,8 +1,10 @@
 import sys
 import os
 import pandas as pd
-import numpy as np
 from sklearn.model_selection import train_test_split
+import sys
+sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from src.features.build_features import build_features
 
 def main(input_path, output_dir):
     print(f"Загрузка данных из {input_path}...")
@@ -13,11 +15,8 @@ def main(input_path, output_dir):
         
     df = df.rename(columns={'default.payment.next.month': 'default'})
     
-    print("Генерация новых признаков...")
-    df['AGE_BIN'] = pd.cut(df['AGE'], bins=[0, 25, 35, 45, 55, 100], labels=[1, 2, 3, 4, 5]).astype(int)
-    df['AVG_PAY_AMT'] = df[['PAY_AMT1', 'PAY_AMT2', 'PAY_AMT3']].mean(axis=1)
-    df['PAY_TO_BILL_RATIO'] = df['PAY_AMT1'] / (df['BILL_AMT1'] + 1)
-    df['PAY_TO_BILL_RATIO'] = df['PAY_TO_BILL_RATIO'].replace([np.inf, -np.inf], 0)
+    # Вызываем наш новый модуль фичей
+    df = build_features(df)
     
     print("Разделение на train и test...")
     train_df, test_df = train_test_split(df, test_size=0.2, random_state=42, stratify=df['default'])
