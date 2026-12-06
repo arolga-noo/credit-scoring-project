@@ -11,3 +11,5 @@ numpy
 dvc
 pytest
 pandera
+flake8
+black
