@@ -8,7 +8,7 @@ import mlflow.sklearn
 from sklearn.model_selection import RandomizedSearchCV
 from sklearn.metrics import roc_auc_score, precision_score, recall_score, f1_score, RocCurveDisplay
 from scipy.stats import randint, uniform
-from .pipeline import create_pipeline
+from src.models.pipeline import create_pipeline
 
 def train_model():
     train_df = pd.read_csv('data/processed/train.csv')
