@@ -7,6 +7,9 @@ import os
 app = FastAPI(title="Credit Default Prediction API")
 
 MODEL_PATH = "models/model.pkl"
+if not os.path.exists(MODEL_PATH):
+    raise FileNotFoundError(f"Модель не найдена по пути {MODEL_PATH}. Сначала запусти обучение.")
+
 model = joblib.load(MODEL_PATH)
 
 class ClientData(BaseModel):
@@ -39,3 +42,7 @@ def predict(data: ClientData):
 @app.get("/")
 def read_root():
     return {"message": "API is alive!"}
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="127.0.0.1", port=8000)
