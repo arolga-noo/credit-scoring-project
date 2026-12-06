@@ -1,0 +1,28 @@
+artifact_path: "file:C:/\u041F\u0440\u043E\u0447\u0435\u0435/\u041C\u0430\u0433\u0438\
+  \u0441\u0442\u0440\u0430\u0442\u0443\u0440\u0430/\u0410\u0432\u0442\u043E\u043C\u0430\
+  \u0442\u0438\u0437\u0430\u0446\u0438\u044F \u043F\u0440\u043E\u0446\u0435\u0441\u0441\
+  \u043E\u0432 ML/credit_scoring_project/mlruns/936959264561526828/models/m-931a52bd87f743a5b5db83369ab8488e/artifacts"
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.14.3
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+    - numpy.dtype
+mlflow_version: 3.18.0
+model_id: m-931a52bd87f743a5b5db83369ab8488e
+model_size_bytes: 222648
+model_uuid: m-931a52bd87f743a5b5db83369ab8488e
+prompts: null
+run_id: ab6ed2462e7e4033bd679b2709f496ae
+utc_time_created: '2026-12-06 04:36:50.802933'
