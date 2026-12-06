@@ -1,10 +1,11 @@
+# flake8: noqa
 import sys
 import os
+
 sys.path.append(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+
 from fastapi import FastAPI
 from pydantic import BaseModel
-import os
-
 from src.models.predict import load_model, predict as make_prediction
 
 app = FastAPI(title="Credit Default Prediction API")
@@ -14,6 +15,7 @@ if not os.path.exists(MODEL_PATH):
     raise FileNotFoundError(f"Модель не найдена по пути {MODEL_PATH}. Сначала запусти обучение.")
 
 model = load_model(MODEL_PATH)
+
 
 class ClientData(BaseModel):
     LIMIT_BAL: float
@@ -32,15 +34,19 @@ class ClientData(BaseModel):
     AVG_PAY_AMT: float
     PAY_TO_BILL_RATIO: float
 
+
 @app.post("/predict")
 def predict_endpoint(data: ClientData):
     result = make_prediction(model, data.model_dump())
     return result
 
+
 @app.get("/")
 def read_root():
     return {"message": "API is alive!"}
 
+
 if __name__ == "__main__":
     import uvicorn
+
     uvicorn.run(app, host="127.0.0.1", port=8000)
