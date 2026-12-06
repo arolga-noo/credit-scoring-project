@@ -39,53 +39,61 @@
 ### Вариант 1. Локальный запуск (в изолированном окружении)
 
 1. Склонируйте репозиторий и перейдите в его корень:
-
-    git clone https://github.com/arolga-noo/credit-scoring-project.git
-    cd credit-scoring-project
+```bash
+git clone https://github.com/arolga-noo/credit-scoring-project.git
+cd credit-scoring-project
+```
 
 2. Создайте и активируйте виртуальное окружение `venv`:
-
-    * Для Linux / macOS / Git Bash:
-        python3 -m venv venv
-        source venv/bin/activate
-
-    * Для Windows (PowerShell):
-        python -m venv venv
-        .\venv\Scripts\Activate.ps1
+* Для Linux / macOS / Git Bash:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+* Для Windows (PowerShell):
+```bash
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+```
 
 3. Установите зависимости проекта:
-
-    pip install -r requirements.txt
+```bash
+pip install -r requirements.txt
+```
 
 4. Воспроизведите пайплайн (подготовка данных и обучение модели):
-
-    dvc repro
+```bash
+dvc repro
+```
 
    *(Эта команда создаст файл models/model.pkl и обработанные данные)*
 
 5. Запустите FastAPI веб-сервис:
-
-    uvicorn src.api.app:app --reload
+```bash
+uvicorn src.api.app:app --reload
+```
 
    Приложение станет доступно по адресу: http://127.0.0.1:8000/docs
 
 ### Вариант 2. Запуск через Docker
 
 1. Соберите Docker-образ:
-
-    docker build -t credit-api .
+```bash
+docker build -t credit-api .
+```
 
 2. Запустите контейнер:
-
-    docker run -p 8000:8000 credit-api
-
+```bash
+docker run -p 8000:8000 credit-api
+```
    Приложение станет доступно по адресу: http://127.0.0.1:8000/docs
 
 ## Тестирование и CI
 
 Для запуска тестов локально выполните:
-
-    pytest tests/ -v
+```bash
+pytest tests/ -v
+```
 
 *CI-пайплайн (GitHub Actions) автоматически запускает линтеры (flake8, black), тесты и валидацию данных (Pandera) при каждом пуше.*
 
