@@ -25,14 +25,14 @@ def calculate_psi(expected, actual, buckets=10):
 
 def main():
     print("Загрузка тренировочных данных")
-    train_df = pd.read_csv('data/processed/train.csv')
-    test_df = pd.read_csv('data/processed/test.csv')
+    train_df = pd.read_csv("data/processed/train.csv")
+    test_df = pd.read_csv("data/processed/test.csv")
 
     # Имитируем поступление новых данных (берем часть теста)
     new_data = test_df.sample(frac=0.2, random_state=42)
 
     print("Расчет PSI для ключевых признаков:")
-    features = ['LIMIT_BAL', 'AGE', 'BILL_AMT1', 'PAY_AMT1']
+    features = ["LIMIT_BAL", "AGE", "BILL_AMT1", "PAY_AMT1"]
 
     for feature in features:
         psi_value = calculate_psi(train_df[feature], new_data[feature])
